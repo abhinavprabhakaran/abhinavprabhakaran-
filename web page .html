@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abhinav Prabhakaran – Resume Website</title>
+    <style>
+         :root {
+            --bg: #0b1220;
+            --card: #0f172a;
+            --soft: #111827;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --accent: #60a5fa;
+            --border: #1f2937;
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%
+        }
+        
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(180deg, #0b1220, #0b1220 60%, #0e1628);
+            color: var(--text);
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 24px
+        }
+        
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(11, 18, 32, .7);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border)
+        }
+        
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            padding: 20px 0
+        }
+        
+        .title {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin: 0
+        }
+        
+        .subtitle {
+            font-size: clamp(14px, 2.2vw, 18px);
+            color: var(--muted);
+            margin-top: 4px
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px
+        }
+        
+        @media(min-width:900px) {
+            .grid {
+                grid-template-columns: 2fr 1fr
+            }
+        }
+        
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px
+        }
+        
+        .card h2 {
+            margin: .2rem 0 1rem;
+            font-size: 20px
+        }
+        
+        .section+.section {
+            margin-top: 12px
+        }
+        
+        .pill {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: #0b1220;
+            border: 1px solid var(--border);
+            margin: 4px 6px 0 0;
+            font-size: 13px
+        }
+        
+        a {
+            color: var(--accent)
+        }
+        
+        footer {
+            margin-top: 28px;
+            padding: 22px 0;
+            color: var(--muted);
+            font-size: 14px;
+            border-top: 1px solid var(--border)
+        }
+        
+        .empty {
+            color: var(--muted);
+            font-style: italic
+        }
+        /* Custom sizing */
+        
+        #work-card {
+            grid-column: span 1;
+            max-height: 150px;
+            overflow: auto;
+        }
+        
+        #projects-card {
+            grid-column: span 2;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container hero">
+            <div>
+                <h1 class="title">ABHINAV PRABHAKARAN</h1>
+                <p class="subtitle">Developer</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container grid">
+        <section class="card">
+            <h2>Professional Summary</h2>
+            <p>Passionate and detail-oriented software developer in full-stack development. Expertise in JavaScript, Python, with a solid understanding of front-end technologies such as HTML, CSS, and React. Designing and implementing scalable web applications
+                that improve efficiency and user engagement. Looking to leverage my technical skills and experience to contribute to innovative projects.</p>
+        </section>
+
+        <aside class="card">
+            <h2>Contact</h2>
+            <p><strong>Phone:</strong> +91 7994882645</p>
+            <p><strong>Email:</strong> <a href="mailto:abhinavprabhakaran0@gmail.com">abhinavprabhakaran0@gmail.com</a></p>
+        </aside>
+
+        <section class="card">
+            <h2>Education</h2>
+            <div class="section">
+                <strong>B.Tech Computer Science Engineering</strong> · College of Engineering Attingal <span style="color:var(--muted)">2020 – 2024</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Skills</h2>
+            <span class="pill">Front-end and Back-end Web Development</span>
+            <span class="pill">Code Structure & Architecture</span>
+            <span class="pill">CSS</span>
+            <span class="pill">HTML</span>
+            <span class="pill">Full Stack in Python</span>
+            <span class="pill">C++</span>
+            <span class="pill">Java</span>
+        </section>
+
+        <section class="card" id="work-card">
+            <h2>Work Experience</h2>
+            <p class="empty">Not yet</p>
+        </section>
+
+        <section class="card" id="projects-card">
+            <h2>Projects</h2>
+            <div class="section">
+                <strong>Cyber Bullying Detection using AI and ML</strong>
+                <p style="color:var(--muted)">Developed an advanced system to detect instances of cyberbullying on social media platforms using artificial intelligence (AI) and machine learning (ML) techniques. The project involved the collection and preprocessing of large datasets,
+                    the development of machine learning models, and the implementation of a real-time monitoring system.</p>
+            </div>
+            <div class="section">
+                <strong>Online Grocery Shopping</strong>
+                <p style="color:var(--muted)">Developed a comprehensive online grocery shopping platform enabling users to browse, select, and purchase groceries online. The project focused on creating a seamless user experience, from product search to payment and delivery.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div>&copy; <span id="year"></span> Abhinav Prabhakaran. Built with ♥</div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
